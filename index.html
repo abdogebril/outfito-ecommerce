@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUTFITO | Premium Fashion for Every Season</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#F8F5F0', beige: '#E8DFD3', charcoal: '#171412', gold: '#B8974E' },
+    fontFamily: { poppins: ['Poppins','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-poppins bg-cream text-charcoal antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+    <a href="index.html" class="text-2xl font-bold tracking-widest">OUTFITO</a>
+    <ul class="hidden lg:flex items-center gap-10 font-medium text-sm uppercase tracking-wide">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link">Shop</a></li>
+      <li class="relative group">
+        <button class="nav-link flex items-center gap-1">Categories <i class="fa-solid fa-chevron-down text-xs"></i></button>
+        <div class="absolute top-full right-0 mt-3 w-44 bg-white text-charcoal shadow-xl rounded-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+          <a href="shop.html?cat=men" class="block px-5 py-2 hover:bg-cream text-sm">Men</a>
+          <a href="shop.html?cat=women" class="block px-5 py-2 hover:bg-cream text-sm">Women</a>
+          <a href="shop.html?cat=kids" class="block px-5 py-2 hover:bg-cream text-sm">Kids</a>
+        </div>
+      </li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-5 text-lg">
+      <button id="searchBtn" class="hover:text-gold transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="wishlist.html" class="relative hover:text-gold transition"><i class="fa-regular fa-heart"></i><span id="wishlistCount" class="cart-badge">0</span></a>
+      <a href="cart.html" class="relative hover:text-gold transition"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount" class="cart-badge">0</span></a>
+      <a href="login.html" class="hover:text-gold transition"><i class="fa-regular fa-user"></i></a>
+      <button id="menuToggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden bg-white text-charcoal border-t border-gray-100 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center gap-4">
+      <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+      <input id="searchInput" type="text" placeholder="Search for products..." class="flex-1 outline-none text-sm">
+      <button id="closeSearch"><i class="fa-solid fa-xmark text-gray-400"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-white text-charcoal border-t border-gray-100 px-6 py-6 space-y-4">
+    <a href="index.html" class="block font-medium">Home</a>
+    <a href="shop.html" class="block font-medium">Shop</a>
+    <button id="mobileCatToggle" class="flex items-center justify-between w-full font-medium">Categories <i class="fa-solid fa-chevron-down text-xs"></i></button>
+    <div id="mobileCatMenu" class="hidden pr-4 space-y-2 text-sm text-gray-600">
+      <a href="shop.html?cat=men" class="block">Men</a>
+      <a href="shop.html?cat=women" class="block">Women</a>
+      <a href="shop.html?cat=kids" class="block">Kids</a>
+    </div>
+    <a href="about.html" class="block font-medium">About</a>
+    <a href="contact.html" class="block font-medium">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="relative h-screen overflow-hidden">
+  <div class="hero-slide absolute inset-0 transition-opacity duration-1000">
+    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600&q=80&auto=format" class="w-full h-full object-cover kenburns" alt="Summer collection">
+  </div>
+  <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80&auto=format" class="w-full h-full object-cover kenburns" alt="New arrivals">
+  </div>
+  <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=80&auto=format" class="w-full h-full object-cover kenburns" alt="Style edit">
+  </div>
+  <div class="absolute inset-0 bg-charcoal/50"></div>
+
+  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
+    <p class="section-label mb-5 fade-up">NEW COLLECTION</p>
+    <h1 class="text-5xl md:text-7xl font-semibold mb-4 fade-up fade-up-1">SUMMER 2026</h1>
+    <p class="text-lg md:text-xl font-light max-w-xl mb-10 fade-up fade-up-2">Discover Your Perfect Style</p>
+    <a href="shop.html" class="btn-fill fade-up fade-up-3 border border-white px-10 py-4 rounded-full font-medium tracking-wide relative">Shop Now</a>
+  </div>
+
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex gap-3">
+    <button class="hero-dot active"></button>
+    <button class="hero-dot"></button>
+    <button class="hero-dot"></button>
+  </div>
+
+  <div class="absolute bottom-10 right-10 z-10 hidden md:flex flex-col items-center gap-2 text-white/70 floaty">
+    <span class="text-xs tracking-widest rotate-90 mb-8">SCROLL</span>
+    <i class="fa-solid fa-arrow-down"></i>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+  <div class="text-center mb-14 reveal-on-scroll reveal">
+    <p class="section-label">SHOP BY CATEGORY</p>
+    <h2 class="text-4xl font-semibold mt-3">Find Your Fit</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="cat-card group h-[420px] reveal-on-scroll reveal">
+      <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=800&q=80&auto=format" class="w-full h-full object-cover" alt="Men">
+      <div class="overlay absolute inset-0 flex flex-col justify-end items-center pb-10 text-white">
+        <h3 class="text-2xl font-semibold mb-3">Men</h3>
+        <a href="shop.html?cat=men" class="btn-fill border border-white px-7 py-2.5 rounded-full text-sm font-medium">Shop Men</a>
+      </div>
+    </div>
+    <div class="cat-card group h-[420px] reveal-on-scroll reveal">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80&auto=format" class="w-full h-full object-cover" alt="Women">
+      <div class="overlay absolute inset-0 flex flex-col justify-end items-center pb-10 text-white">
+        <h3 class="text-2xl font-semibold mb-3">Women</h3>
+        <a href="shop.html?cat=women" class="btn-fill border border-white px-7 py-2.5 rounded-full text-sm font-medium">Shop Women</a>
+      </div>
+    </div>
+    <div class="cat-card group h-[420px] reveal-on-scroll reveal">
+      <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=800&q=80&auto=format" class="w-full h-full object-cover" alt="Kids">
+      <div class="overlay absolute inset-0 flex flex-col justify-end items-center pb-10 text-white">
+        <h3 class="text-2xl font-semibold mb-3">Kids</h3>
+        <a href="shop.html?cat=kids" class="btn-fill border border-white px-7 py-2.5 rounded-full text-sm font-medium">Shop Kids</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section class="bg-white py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-end justify-between mb-14 reveal-on-scroll reveal">
+      <div>
+        <p class="section-label">HAND PICKED</p>
+        <h2 class="text-4xl font-semibold mt-3">Featured Products</h2>
+      </div>
+      <a href="shop.html" class="hidden md:block font-medium hover:text-gold transition">View All <i class="fa-solid fa-arrow-left ml-1"></i></a>
+    </div>
+    <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+  </div>
+</section>
+
+<!-- ============ NEW COLLECTION BANNER ============ -->
+<section class="relative py-32 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80&auto=format" class="absolute inset-0 w-full h-full object-cover" alt="New collection">
+  <div class="absolute inset-0 bg-charcoal/60"></div>
+  <div class="relative z-10 max-w-3xl mx-auto text-center text-white px-6 reveal-on-scroll reveal">
+    <p class="section-label">LIMITED EDITION</p>
+    <h2 class="text-4xl md:text-5xl font-semibold my-5">The Autumn Edit Has Arrived</h2>
+    <p class="text-white/80 mb-9 max-w-lg mx-auto">Rich textures, warm tones, and timeless silhouettes — built to carry you through the season.</p>
+    <a href="shop.html" class="btn-fill border border-white px-10 py-4 rounded-full font-medium">Explore Collection</a>
+  </div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+  <div class="text-center mb-14 reveal-on-scroll reveal">
+    <p class="section-label">CUSTOMER FAVORITES</p>
+    <h2 class="text-4xl font-semibold mt-3">Best Sellers</h2>
+  </div>
+  <div id="bestSellerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="bg-beige/40 py-24">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal-on-scroll reveal">
+      <div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center mx-auto mb-5 text-gold text-xl"><i class="fa-solid fa-truck-fast"></i></div>
+      <h3 class="font-semibold mb-2">Free Shipping</h3>
+      <p class="text-sm text-gray-500">On all orders over $150, delivered right to your door.</p>
+    </div>
+    <div class="reveal-on-scroll reveal">
+      <div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center mx-auto mb-5 text-gold text-xl"><i class="fa-solid fa-lock"></i></div>
+      <h3 class="font-semibold mb-2">Secure Payment</h3>
+      <p class="text-sm text-gray-500">100% protected checkout with encrypted transactions.</p>
+    </div>
+    <div class="reveal-on-scroll reveal">
+      <div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center mx-auto mb-5 text-gold text-xl"><i class="fa-solid fa-rotate-left"></i></div>
+      <h3 class="font-semibold mb-2">Easy Returns</h3>
+      <p class="text-sm text-gray-500">30-day hassle-free returns on every single order.</p>
+    </div>
+    <div class="reveal-on-scroll reveal">
+      <div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center mx-auto mb-5 text-gold text-xl"><i class="fa-solid fa-gem"></i></div>
+      <h3 class="font-semibold mb-2">Premium Quality</h3>
+      <p class="text-sm text-gray-500">Carefully sourced fabrics, made to last for years.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="py-24 bg-charcoal text-white text-center px-6">
+  <p class="section-label">STAY IN THE LOOP</p>
+  <h2 class="text-4xl font-semibold my-5">Join the OUTFITO Circle</h2>
+  <p class="text-white/60 max-w-md mx-auto mb-10">Sign up for early access to new drops, private sales and style edits.</p>
+  <form id="newsletterForm" class="max-w-md mx-auto flex glass-dark rounded-full p-1.5">
+    <input type="email" required placeholder="Enter your email" class="flex-1 bg-transparent px-5 outline-none text-white placeholder:text-white/50">
+    <button class="bg-gold text-charcoal px-7 py-3 rounded-full font-medium hover:bg-white transition">Subscribe</button>
+  </form>
+</section>
+
+<!-- ============ INSTAGRAM GALLERY ============ -->
+<section class="py-24 max-w-7xl mx-auto px-6">
+  <div class="text-center mb-14 reveal-on-scroll reveal">
+    <p class="section-label">@OUTFITO.STYLE</p>
+    <h2 class="text-4xl font-semibold mt-3">Follow Our Journey</h2>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="insta-item aspect-square rounded-xl"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80&auto=format" class="w-full h-full object-cover rounded-xl"><div class="insta-overlay rounded-xl"><i class="fa-brands fa-instagram text-white text-2xl"></i></div></div>
+    <div class="insta-item aspect-square rounded-xl"><img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=400&q=80&auto=format" class="w-full h-full object-cover rounded-xl"><div class="insta-overlay rounded-xl"><i class="fa-brands fa-instagram text-white text-2xl"></i></div></div>
+    <div class="insta-item aspect-square rounded-xl"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&q=80&auto=format" class="w-full h-full object-cover rounded-xl"><div class="insta-overlay rounded-xl"><i class="fa-brands fa-instagram text-white text-2xl"></i></div></div>
+    <div class="insta-item aspect-square rounded-xl"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&q=80&auto=format" class="w-full h-full object-cover rounded-xl"><div class="insta-overlay rounded-xl"><i class="fa-brands fa-instagram text-white text-2xl"></i></div></div>
+    <div class="insta-item aspect-square rounded-xl"><img src="https://images.unsplash.com/photo-1519241047957-be31d7379a5d?w=400&q=80&auto=format" class="w-full h-full object-cover rounded-xl"><div class="insta-overlay rounded-xl"><i class="fa-brands fa-instagram text-white text-2xl"></i></div></div>
+    <div class="insta-item aspect-square rounded-xl"><img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&q=80&auto=format" class="w-full h-full object-cover rounded-xl"><div class="insta-overlay rounded-xl"><i class="fa-brands fa-instagram text-white text-2xl"></i></div></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-charcoal text-gray-300 pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+    <div class="col-span-2 md:col-span-1">
+      <p class="text-2xl font-bold tracking-widest text-white mb-4">OUTFITO</p>
+      <p class="text-sm text-gray-400 leading-relaxed mb-5">Premium fashion for the modern wardrobe — minimal, elegant, timeless.</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Quick Links</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="index.html" class="hover:text-gold transition">Home</a></li>
+        <li><a href="shop.html" class="hover:text-gold transition">Shop</a></li>
+        <li><a href="about.html" class="hover:text-gold transition">About Us</a></li>
+        <li><a href="contact.html" class="hover:text-gold transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Categories</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="shop.html?cat=men" class="hover:text-gold transition">Men</a></li>
+        <li><a href="shop.html?cat=women" class="hover:text-gold transition">Women</a></li>
+        <li><a href="shop.html?cat=kids" class="hover:text-gold transition">Kids</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Customer Service</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="cart.html" class="hover:text-gold transition">Track Order</a></li>
+        <li><a href="#" class="hover:text-gold transition">Shipping & Returns</a></li>
+        <li><a href="#" class="hover:text-gold transition">Size Guide</a></li>
+        <li><a href="contact.html" class="hover:text-gold transition">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+    <p>&copy; 2026 OUTFITO. All rights reserved.</p>
+    <p>Designed with care for modern style.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="fixed bottom-8 left-8 w-12 h-12 rounded-full bg-charcoal text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-40 hover:bg-gold hover:text-charcoal">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderProducts("featuredGrid", PRODUCTS.slice(0, 4));
+  renderProducts("bestSellerGrid", PRODUCTS.filter(p => p.rating === 5).slice(0, 4));
+</script>
+</body>
+</html>

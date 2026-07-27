@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | OUTFITO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#F8F5F0', beige: '#E8DFD3', charcoal: '#171412', gold: '#B8974E' },
+    fontFamily: { poppins: ['Poppins','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-poppins bg-cream text-charcoal antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar" class="solid fixed top-0 left-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+    <a href="index.html" class="text-2xl font-bold tracking-widest">OUTFITO</a>
+    <ul class="hidden lg:flex items-center gap-10 font-medium text-sm uppercase tracking-wide">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link">Shop</a></li>
+      <li class="relative group">
+        <button class="nav-link flex items-center gap-1">Categories <i class="fa-solid fa-chevron-down text-xs"></i></button>
+        <div class="absolute top-full right-0 mt-3 w-44 bg-white text-charcoal shadow-xl rounded-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+          <a href="shop.html?cat=men" class="block px-5 py-2 hover:bg-cream text-sm">Men</a>
+          <a href="shop.html?cat=women" class="block px-5 py-2 hover:bg-cream text-sm">Women</a>
+          <a href="shop.html?cat=kids" class="block px-5 py-2 hover:bg-cream text-sm">Kids</a>
+        </div>
+      </li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-5 text-lg">
+      <button id="searchBtn" class="hover:text-gold transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="wishlist.html" class="relative hover:text-gold transition"><i class="fa-regular fa-heart"></i><span id="wishlistCount" class="cart-badge">0</span></a>
+      <a href="cart.html" class="relative hover:text-gold transition"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount" class="cart-badge">0</span></a>
+      <a href="login.html" class="hover:text-gold transition"><i class="fa-regular fa-user"></i></a>
+      <button id="menuToggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden bg-white text-charcoal border-t border-gray-100 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center gap-4">
+      <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+      <input id="searchInput" type="text" placeholder="Search for products..." class="flex-1 outline-none text-sm">
+      <button id="closeSearch"><i class="fa-solid fa-xmark text-gray-400"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-white text-charcoal border-t border-gray-100 px-6 py-6 space-y-4">
+    <a href="index.html" class="block font-medium">Home</a>
+    <a href="shop.html" class="block font-medium">Shop</a>
+    <button id="mobileCatToggle" class="flex items-center justify-between w-full font-medium">Categories <i class="fa-solid fa-chevron-down text-xs"></i></button>
+    <div id="mobileCatMenu" class="hidden pr-4 space-y-2 text-sm text-gray-600">
+      <a href="shop.html?cat=men" class="block">Men</a>
+      <a href="shop.html?cat=women" class="block">Women</a>
+      <a href="shop.html?cat=kids" class="block">Kids</a>
+    </div>
+    <a href="about.html" class="block font-medium">About</a>
+    <a href="contact.html" class="block font-medium">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="pt-40 pb-16 text-center bg-beige/30">
+  <p class="section-label">OUTFITO STORE</p>
+  <h1 class="text-4xl md:text-5xl font-semibold mt-3">Shop All Products</h1>
+</section>
+
+<!-- ============ SHOP CONTENT ============ -->
+<section class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-4 gap-10">
+
+  <!-- Sidebar filters -->
+  <aside class="lg:col-span-1">
+    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+      <h3 class="font-semibold mb-4">Search</h3>
+      <div class="relative">
+        <input id="shopSearch" type="text" placeholder="Search products..." class="w-full border border-beige rounded-full py-2.5 px-4 pr-10 text-sm outline-none focus:border-gold">
+        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+      <h3 class="font-semibold mb-4">Category</h3>
+      <div class="space-y-3 text-sm" id="categoryFilters">
+        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" value="men" class="cat-checkbox accent-charcoal w-4 h-4"> Men</label>
+        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" value="women" class="cat-checkbox accent-charcoal w-4 h-4"> Women</label>
+        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" value="kids" class="cat-checkbox accent-charcoal w-4 h-4"> Kids</label>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+      <h3 class="font-semibold mb-4">Price Range</h3>
+      <input id="priceRange" type="range" min="0" max="260" value="260" class="w-full mb-3">
+      <div class="flex justify-between text-sm text-gray-500">
+        <span>$0</span>
+        <span id="priceValue">$260</span>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+      <h3 class="font-semibold mb-4">Color</h3>
+      <div class="flex flex-wrap gap-3" id="colorFilters">
+        <div class="color-swatch" data-color="#171412" style="background:#171412"></div>
+        <div class="color-swatch" data-color="#B8974E" style="background:#B8974E"></div>
+        <div class="color-swatch" data-color="#e8dfd3" style="background:#e8dfd3;border:1px solid #ddd"></div>
+        <div class="color-swatch" data-color="#5b6b8a" style="background:#5b6b8a"></div>
+        <div class="color-swatch" data-color="#8a7d6b" style="background:#8a7d6b"></div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm p-6">
+      <h3 class="font-semibold mb-4">Size</h3>
+      <div class="flex flex-wrap gap-2 text-xs" id="sizeFilters">
+        <div class="size-box" style="width:36px;height:36px;font-size:12px" data-size="S">S</div>
+        <div class="size-box" style="width:36px;height:36px;font-size:12px" data-size="M">M</div>
+        <div class="size-box" style="width:36px;height:36px;font-size:12px" data-size="L">L</div>
+        <div class="size-box" style="width:36px;height:36px;font-size:12px" data-size="XL">XL</div>
+      </div>
+    </div>
+
+    <button id="clearFilters" class="w-full mt-6 border border-beige rounded-full py-3 text-sm font-medium hover:border-charcoal transition">Clear All Filters</button>
+  </aside>
+
+  <!-- Product grid -->
+  <div class="lg:col-span-3">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <p class="text-sm text-gray-500"><span id="resultCount">16</span> products found</p>
+      <select id="sortSelect" class="border border-beige rounded-full py-2.5 px-4 text-sm outline-none focus:border-gold">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="name">Name: A–Z</option>
+      </select>
+    </div>
+
+    <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+
+    <div id="pagination" class="flex items-center justify-center gap-2 mt-14"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-charcoal text-gray-300 pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+    <div class="col-span-2 md:col-span-1">
+      <p class="text-2xl font-bold tracking-widest text-white mb-4">OUTFITO</p>
+      <p class="text-sm text-gray-400 leading-relaxed mb-5">Premium fashion for the modern wardrobe — minimal, elegant, timeless.</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Quick Links</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="index.html" class="hover:text-gold transition">Home</a></li>
+        <li><a href="shop.html" class="hover:text-gold transition">Shop</a></li>
+        <li><a href="about.html" class="hover:text-gold transition">About Us</a></li>
+        <li><a href="contact.html" class="hover:text-gold transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Categories</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="shop.html?cat=men" class="hover:text-gold transition">Men</a></li>
+        <li><a href="shop.html?cat=women" class="hover:text-gold transition">Women</a></li>
+        <li><a href="shop.html?cat=kids" class="hover:text-gold transition">Kids</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Customer Service</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="cart.html" class="hover:text-gold transition">Track Order</a></li>
+        <li><a href="#" class="hover:text-gold transition">Shipping & Returns</a></li>
+        <li><a href="#" class="hover:text-gold transition">Size Guide</a></li>
+        <li><a href="contact.html" class="hover:text-gold transition">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+    <p>&copy; 2026 OUTFITO. All rights reserved.</p>
+    <p>Designed with care for modern style.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="fixed bottom-8 left-8 w-12 h-12 rounded-full bg-charcoal text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-40 hover:bg-gold hover:text-charcoal">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const PAGE_SIZE = 6;
+  let currentPage = 1;
+  let filteredList = [...PRODUCTS];
+
+  function getParam(name) {
+    return new URLSearchParams(window.location.search).get(name);
+  }
+
+  function applyFilters() {
+    const checkedCats = Array.from(document.querySelectorAll(".cat-checkbox:checked")).map(c => c.value);
+    const searchVal = document.getElementById("shopSearch").value.trim().toLowerCase();
+    const maxPrice = Number(document.getElementById("priceRange").value);
+    const selectedColors = Array.from(document.querySelectorAll(".color-swatch.selected")).map(c => c.dataset.color);
+    const selectedSizes = Array.from(document.querySelectorAll(".size-box.selected")).map(c => c.dataset.size);
+
+    filteredList = PRODUCTS.filter(p => {
+      if (checkedCats.length && !checkedCats.includes(p.category)) return false;
+      if (searchVal && !p.name.toLowerCase().includes(searchVal)) return false;
+      if (p.price > maxPrice) return false;
+      if (selectedColors.length && !p.colors.some(c => selectedColors.includes(c))) return false;
+      if (selectedSizes.length && !p.sizes.some(s => selectedSizes.includes(s))) return false;
+      return true;
+    });
+
+    sortList();
+    currentPage = 1;
+    renderPage();
+  }
+
+  function sortList() {
+    const val = document.getElementById("sortSelect").value;
+    if (val === "price-asc") filteredList.sort((a, b) => a.price - b.price);
+    else if (val === "price-desc") filteredList.sort((a, b) => b.price - a.price);
+    else if (val === "rating") filteredList.sort((a, b) => b.rating - a.rating);
+    else if (val === "name") filteredList.sort((a, b) => a.name.localeCompare(b.name));
+    else filteredList.sort((a, b) => a.id - b.id);
+  }
+
+  function renderPage() {
+    document.getElementById("resultCount").textContent = filteredList.length;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const pageItems = filteredList.slice(start, start + PAGE_SIZE);
+    renderProducts("shopGrid", pageItems);
+    renderPagination();
+  }
+
+  function renderPagination() {
+    const totalPages = Math.max(1, Math.ceil(filteredList.length / PAGE_SIZE));
+    const el = document.getElementById("pagination");
+    let html = "";
+    html += `<button onclick="goToPage(${currentPage - 1})" class="w-10 h-10 rounded-full border border-beige flex items-center justify-center hover:border-charcoal transition ${currentPage === 1 ? 'opacity-40 pointer-events-none' : ''}"><i class="fa-solid fa-chevron-right text-xs"></i></button>`;
+    for (let i = 1; i <= totalPages; i++) {
+      html += `<button onclick="goToPage(${i})" class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition ${i === currentPage ? 'bg-charcoal text-white' : 'border border-beige hover:border-charcoal'}">${i}</button>`;
+    }
+    html += `<button onclick="goToPage(${currentPage + 1})" class="w-10 h-10 rounded-full border border-beige flex items-center justify-center hover:border-charcoal transition ${currentPage === totalPages ? 'opacity-40 pointer-events-none' : ''}"><i class="fa-solid fa-chevron-left text-xs"></i></button>`;
+    el.innerHTML = html;
+  }
+
+  function goToPage(p) {
+    const totalPages = Math.max(1, Math.ceil(filteredList.length / PAGE_SIZE));
+    if (p < 1 || p > totalPages) return;
+    currentPage = p;
+    renderPage();
+    window.scrollTo({ top: document.getElementById("shopGrid").offsetTop - 120, behavior: "smooth" });
+  }
+
+  // Wire up events
+  document.getElementById("shopSearch").addEventListener("input", applyFilters);
+  document.getElementById("sortSelect").addEventListener("change", applyFilters);
+  document.getElementById("priceRange").addEventListener("input", (e) => {
+    document.getElementById("priceValue").textContent = "$" + e.target.value;
+    applyFilters();
+  });
+  document.querySelectorAll(".cat-checkbox").forEach(c => c.addEventListener("change", applyFilters));
+  document.querySelectorAll(".color-swatch").forEach(sw => sw.addEventListener("click", () => {
+    sw.classList.toggle("selected");
+    applyFilters();
+  }));
+  document.querySelectorAll("#sizeFilters .size-box").forEach(sb => sb.addEventListener("click", () => {
+    sb.classList.toggle("selected");
+    applyFilters();
+  }));
+  document.getElementById("clearFilters").addEventListener("click", () => {
+    document.querySelectorAll(".cat-checkbox").forEach(c => c.checked = false);
+    document.querySelectorAll(".color-swatch").forEach(c => c.classList.remove("selected"));
+    document.querySelectorAll(".size-box").forEach(c => c.classList.remove("selected"));
+    document.getElementById("shopSearch").value = "";
+    document.getElementById("priceRange").value = 260;
+    document.getElementById("priceValue").textContent = "$260";
+    document.getElementById("sortSelect").value = "default";
+    applyFilters();
+  });
+
+  // Init from URL params
+  const initCat = getParam("cat");
+  if (initCat) {
+    const box = document.querySelector(`.cat-checkbox[value="${initCat}"]`);
+    if (box) box.checked = true;
+  }
+  const initSearch = getParam("search");
+  if (initSearch) document.getElementById("shopSearch").value = initSearch;
+
+  applyFilters();
+</script>
+</body>
+</html>

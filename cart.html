@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart | OUTFITO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#F8F5F0', beige: '#E8DFD3', charcoal: '#171412', gold: '#B8974E' },
+    fontFamily: { poppins: ['Poppins','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-poppins bg-cream text-charcoal antialiased">
+
+<nav id="navbar" class="solid fixed top-0 left-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+    <a href="index.html" class="text-2xl font-bold tracking-widest">OUTFITO</a>
+    <ul class="hidden lg:flex items-center gap-10 font-medium text-sm uppercase tracking-wide">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link">Shop</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-5 text-lg">
+      <button id="searchBtn" class="hover:text-gold transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="wishlist.html" class="relative hover:text-gold transition"><i class="fa-regular fa-heart"></i><span id="wishlistCount" class="cart-badge">0</span></a>
+      <a href="cart.html" class="relative text-gold"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount" class="cart-badge">0</span></a>
+      <a href="login.html" class="hover:text-gold transition"><i class="fa-regular fa-user"></i></a>
+      <button id="menuToggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden bg-white text-charcoal border-t border-gray-100 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center gap-4">
+      <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+      <input id="searchInput" type="text" placeholder="Search for products..." class="flex-1 outline-none text-sm">
+      <button id="closeSearch"><i class="fa-solid fa-xmark text-gray-400"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-white text-charcoal border-t border-gray-100 px-6 py-6 space-y-4">
+    <a href="index.html" class="block font-medium">Home</a>
+    <a href="shop.html" class="block font-medium">Shop</a>
+    <a href="about.html" class="block font-medium">About</a>
+    <a href="contact.html" class="block font-medium">Contact</a>
+  </div>
+</nav>
+
+<section class="pt-40 pb-10 text-center">
+  <p class="section-label">STEP 1 OF 3</p>
+  <h1 class="text-4xl md:text-5xl font-semibold mt-3">Your Shopping Cart</h1>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 pb-24 grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+  <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm p-8">
+    <div id="cartItems"></div>
+
+    <div id="cartEmpty" class="hidden text-center py-16">
+      <i class="fa-solid fa-bag-shopping text-5xl text-beige mb-6"></i>
+      <p class="text-gray-400 mb-6">Your cart is currently empty.</p>
+      <a href="shop.html" class="bg-charcoal text-white px-8 py-3 rounded-full font-medium hover:bg-gold hover:text-charcoal transition">Continue Shopping</a>
+    </div>
+
+    <a href="shop.html" class="inline-flex items-center gap-2 mt-8 text-sm font-medium hover:text-gold transition">
+      <i class="fa-solid fa-arrow-right"></i> Continue Shopping
+    </a>
+  </div>
+
+  <div class="lg:col-span-1">
+    <div class="bg-white rounded-2xl shadow-sm p-8 sticky top-28">
+      <h3 class="text-xl font-semibold mb-6">Order Summary</h3>
+
+      <div class="mb-5">
+        <div class="flex gap-2">
+          <input id="couponInput" type="text" placeholder="Coupon code" class="flex-1 border border-beige rounded-full px-4 py-2.5 text-sm outline-none focus:border-gold">
+          <button onclick="applyCoupon()" class="bg-charcoal text-white px-5 rounded-full text-sm font-medium hover:bg-gold hover:text-charcoal transition">Apply</button>
+        </div>
+        <p id="couponMsg" class="text-sm mt-2"></p>
+        <p class="text-xs text-gray-400 mt-2">Try <span class="font-medium">OUTFITO10</span> or <span class="font-medium">WELCOME20</span></p>
+      </div>
+
+      <div class="space-y-3 text-sm border-t border-beige pt-5">
+        <div class="flex justify-between text-gray-500"><span>Subtotal</span><span id="subtotalVal">$0.00</span></div>
+        <div class="flex justify-between text-gray-500"><span>Discount</span><span id="discountVal" class="text-green-600">-$0.00</span></div>
+        <div class="flex justify-between text-gray-500"><span>Shipping</span><span id="shippingVal">Free</span></div>
+      </div>
+      <div class="flex justify-between items-center border-t border-beige mt-5 pt-5 text-lg font-semibold">
+        <span>Total</span><span id="totalVal">$0.00</span>
+      </div>
+
+      <button onclick="showToast('This is a demo checkout — no real payment processed.')" class="w-full bg-charcoal text-white py-4 rounded-full font-medium mt-7 hover:bg-gold hover:text-charcoal transition">
+        Proceed to Checkout
+      </button>
+      <p class="text-xs text-gray-400 text-center mt-4"><i class="fa-solid fa-lock mr-1"></i> Secure checkout powered by OUTFITO Pay</p>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-charcoal text-gray-300 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+    <p class="text-white text-lg font-bold tracking-widest">OUTFITO</p>
+    <p>&copy; 2026 OUTFITO. All rights reserved.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="fixed bottom-8 left-8 w-12 h-12 rounded-full bg-charcoal text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-40 hover:bg-gold hover:text-charcoal">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>renderCartPage();</script>
+</body>
+</html>

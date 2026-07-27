@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | OUTFITO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#F8F5F0', beige: '#E8DFD3', charcoal: '#171412', gold: '#B8974E' },
+    fontFamily: { poppins: ['Poppins','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-poppins bg-cream text-charcoal antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar" class="solid fixed top-0 left-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+    <a href="index.html" class="text-2xl font-bold tracking-widest">OUTFITO</a>
+    <ul class="hidden lg:flex items-center gap-10 font-medium text-sm uppercase tracking-wide">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link">Shop</a></li>
+      <li class="relative group">
+        <button class="nav-link flex items-center gap-1">Categories <i class="fa-solid fa-chevron-down text-xs"></i></button>
+        <div class="absolute top-full right-0 mt-3 w-44 bg-white text-charcoal shadow-xl rounded-xl py-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+          <a href="shop.html?cat=men" class="block px-5 py-2 hover:bg-cream text-sm">Men</a>
+          <a href="shop.html?cat=women" class="block px-5 py-2 hover:bg-cream text-sm">Women</a>
+          <a href="shop.html?cat=kids" class="block px-5 py-2 hover:bg-cream text-sm">Kids</a>
+        </div>
+      </li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-5 text-lg">
+      <button id="searchBtn" class="hover:text-gold transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="wishlist.html" class="relative hover:text-gold transition"><i class="fa-regular fa-heart"></i><span id="wishlistCount" class="cart-badge">0</span></a>
+      <a href="cart.html" class="relative hover:text-gold transition"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount" class="cart-badge">0</span></a>
+      <a href="login.html" class="hover:text-gold transition"><i class="fa-regular fa-user"></i></a>
+      <button id="menuToggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden bg-white text-charcoal border-t border-gray-100 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center gap-4">
+      <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+      <input id="searchInput" type="text" placeholder="Search for products..." class="flex-1 outline-none text-sm">
+      <button id="closeSearch"><i class="fa-solid fa-xmark text-gray-400"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-white text-charcoal border-t border-gray-100 px-6 py-6 space-y-4">
+    <a href="index.html" class="block font-medium">Home</a>
+    <a href="shop.html" class="block font-medium">Shop</a>
+    <button id="mobileCatToggle" class="flex items-center justify-between w-full font-medium">Categories <i class="fa-solid fa-chevron-down text-xs"></i></button>
+    <div id="mobileCatMenu" class="hidden pr-4 space-y-2 text-sm text-gray-600">
+      <a href="shop.html?cat=men" class="block">Men</a>
+      <a href="shop.html?cat=women" class="block">Women</a>
+      <a href="shop.html?cat=kids" class="block">Kids</a>
+    </div>
+    <a href="about.html" class="block font-medium">About</a>
+    <a href="contact.html" class="block font-medium">Contact</a>
+  </div>
+</nav>
+
+<div class="pt-32 max-w-7xl mx-auto px-6">
+  <p id="breadcrumb" class="text-sm text-gray-400 mb-8"><a href="index.html" class="hover:text-gold">Home</a> / <a href="shop.html" class="hover:text-gold">Shop</a> / <span id="crumbName" class="text-charcoal">Product</span></p>
+</div>
+
+<!-- ============ PRODUCT MAIN ============ -->
+<section class="max-w-7xl mx-auto px-6 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14" id="productMain"></section>
+
+<!-- ============ TABS: DESCRIPTION / REVIEWS ============ -->
+<section class="max-w-5xl mx-auto px-6 pb-24">
+  <div class="flex gap-8 border-b border-beige mb-8">
+    <button class="tab-btn pb-4 font-medium border-b-2 border-charcoal" data-tab="desc">Description</button>
+    <button class="tab-btn pb-4 font-medium border-b-2 border-transparent text-gray-400" data-tab="reviews">Reviews (24)</button>
+  </div>
+
+  <div id="tab-desc" class="tab-panel">
+    <p id="fullDesc" class="text-gray-500 leading-relaxed mb-6"></p>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-500">
+      <li><i class="fa-solid fa-check text-gold mr-2"></i> Premium, ethically sourced materials</li>
+      <li><i class="fa-solid fa-check text-gold mr-2"></i> Designed in-house, made to last</li>
+      <li><i class="fa-solid fa-check text-gold mr-2"></i> Machine washable, low iron</li>
+      <li><i class="fa-solid fa-check text-gold mr-2"></i> True to size fit</li>
+    </ul>
+  </div>
+
+  <div id="tab-reviews" class="tab-panel hidden">
+    <div class="flex items-center gap-6 mb-10">
+      <div class="text-center">
+        <p class="text-5xl font-semibold">4.6</p>
+        <div class="stars my-1 justify-center flex"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+        <p class="text-xs text-gray-400">24 reviews</p>
+      </div>
+      <div class="flex-1 space-y-1.5">
+        <div class="flex items-center gap-3 text-xs text-gray-400"><span class="w-8">5★</span><div class="flex-1 h-1.5 bg-beige rounded-full overflow-hidden"><div class="h-full bg-gold" style="width:70%"></div></div></div>
+        <div class="flex items-center gap-3 text-xs text-gray-400"><span class="w-8">4★</span><div class="flex-1 h-1.5 bg-beige rounded-full overflow-hidden"><div class="h-full bg-gold" style="width:20%"></div></div></div>
+        <div class="flex items-center gap-3 text-xs text-gray-400"><span class="w-8">3★</span><div class="flex-1 h-1.5 bg-beige rounded-full overflow-hidden"><div class="h-full bg-gold" style="width:7%"></div></div></div>
+        <div class="flex items-center gap-3 text-xs text-gray-400"><span class="w-8">2★</span><div class="flex-1 h-1.5 bg-beige rounded-full overflow-hidden"><div class="h-full bg-gold" style="width:2%"></div></div></div>
+        <div class="flex items-center gap-3 text-xs text-gray-400"><span class="w-8">1★</span><div class="flex-1 h-1.5 bg-beige rounded-full overflow-hidden"><div class="h-full bg-gold" style="width:1%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="space-y-8">
+      <div class="border-b border-beige pb-6">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <p class="font-medium">Sara M.</p>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+          <span class="text-xs text-gray-400">2 weeks ago</span>
+        </div>
+        <p class="text-sm text-gray-500">Exceeded my expectations — the fabric feels genuinely premium and the fit is exactly true to size. Will be ordering more colors.</p>
+      </div>
+      <div class="border-b border-beige pb-6">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <p class="font-medium">Omar K.</p>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+          </div>
+          <span class="text-xs text-gray-400">1 month ago</span>
+        </div>
+        <p class="text-sm text-gray-500">Great quality and fast shipping. Runs slightly large so I'd size down if you're between sizes.</p>
+      </div>
+      <div>
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <p class="font-medium">Layla A.</p>
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+          <span class="text-xs text-gray-400">2 months ago</span>
+        </div>
+        <p class="text-sm text-gray-500">This is my third OUTFITO purchase and every piece has been consistent in quality. Highly recommend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELATED PRODUCTS ============ -->
+<section class="max-w-7xl mx-auto px-6 pb-24">
+  <div class="text-center mb-14">
+    <p class="section-label">YOU MAY ALSO LIKE</p>
+    <h2 class="text-4xl font-semibold mt-3">Related Products</h2>
+  </div>
+  <div id="relatedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-charcoal text-gray-300 pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+    <div class="col-span-2 md:col-span-1">
+      <p class="text-2xl font-bold tracking-widest text-white mb-4">OUTFITO</p>
+      <p class="text-sm text-gray-400 leading-relaxed mb-5">Premium fashion for the modern wardrobe — minimal, elegant, timeless.</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="w-9 h-9 rounded-full border border-gray-600 flex items-center justify-center hover:bg-gold hover:text-charcoal hover:border-gold transition"><i class="fa-brands fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Quick Links</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="index.html" class="hover:text-gold transition">Home</a></li>
+        <li><a href="shop.html" class="hover:text-gold transition">Shop</a></li>
+        <li><a href="about.html" class="hover:text-gold transition">About Us</a></li>
+        <li><a href="contact.html" class="hover:text-gold transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Categories</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="shop.html?cat=men" class="hover:text-gold transition">Men</a></li>
+        <li><a href="shop.html?cat=women" class="hover:text-gold transition">Women</a></li>
+        <li><a href="shop.html?cat=kids" class="hover:text-gold transition">Kids</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-5">Customer Service</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="cart.html" class="hover:text-gold transition">Track Order</a></li>
+        <li><a href="#" class="hover:text-gold transition">Shipping & Returns</a></li>
+        <li><a href="#" class="hover:text-gold transition">Size Guide</a></li>
+        <li><a href="contact.html" class="hover:text-gold transition">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+    <p>&copy; 2026 OUTFITO. All rights reserved.</p>
+    <p>Designed with care for modern style.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="fixed bottom-8 left-8 w-12 h-12 rounded-full bg-charcoal text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-40 hover:bg-gold hover:text-charcoal">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const id = Number(new URLSearchParams(window.location.search).get("id")) || PRODUCTS[0].id;
+  const product = getProductById(id) || PRODUCTS[0];
+  let selectedSize = product.sizes[0];
+  let selectedColor = product.colors[0];
+  let qty = 1;
+
+  document.title = `${product.name} | OUTFITO`;
+  document.getElementById("crumbName").textContent = product.name;
+  document.getElementById("fullDesc").textContent = product.desc;
+
+  const wished = isInWishlist(product.id);
+
+  document.getElementById("productMain").innerHTML = `
+    <div>
+      <div class="rounded-2xl overflow-hidden mb-4 bg-white">
+        <img id="mainImage" src="${product.image}" class="w-full h-[520px] object-cover" alt="${product.name}">
+      </div>
+      <div class="grid grid-cols-4 gap-3">
+        ${[product.image, product.image, product.image, product.image].map((img, i) => `
+          <button onclick="document.getElementById('mainImage').src='${img}'" class="rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-charcoal' : 'border-transparent'} hover:border-gold transition">
+            <img src="${img}" class="w-full h-24 object-cover" style="filter:hue-rotate(${i * 8}deg)">
+          </button>`).join("")}
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs uppercase tracking-wider text-gray-400 mb-2">${product.category}</p>
+      <h1 class="text-3xl md:text-4xl font-semibold mb-3">${product.name}</h1>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="stars text-sm">${starIcons(product.rating)}</div>
+        <span class="text-sm text-gray-400">(24 reviews)</span>
+      </div>
+      <div class="flex items-center gap-3 mb-6">
+        <span class="text-2xl font-semibold">${formatPrice(product.price)}</span>
+        ${product.oldPrice ? `<span class="text-gray-400 line-through">${formatPrice(product.oldPrice)}</span><span class="text-xs bg-gold/20 text-gold font-medium px-2 py-1 rounded-full">Save ${Math.round((1 - product.price / product.oldPrice) * 100)}%</span>` : ""}
+      </div>
+      <p class="text-gray-500 leading-relaxed mb-8">${product.desc}</p>
+
+      <div class="mb-6">
+        <p class="font-medium mb-3">Color</p>
+        <div class="flex gap-3" id="colorPicker">
+          ${product.colors.map((c, i) => `<div class="color-swatch ${i === 0 ? 'selected' : ''}" style="background:${c}${c === '#ffffff' ? ';border:1px solid #ddd' : ''}" onclick="selectColor('${c}', this)"></div>`).join("")}
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <div class="flex items-center justify-between mb-3">
+          <p class="font-medium">Size</p>
+          <button class="text-xs text-gray-400 underline hover:text-gold">Size Guide</button>
+        </div>
+        <div class="flex flex-wrap gap-3" id="sizePicker">
+          ${product.sizes.map((s, i) => `<div class="size-box ${i === 0 ? 'selected' : ''}" onclick="selectSize('${s}', this)">${s}</div>`).join("")}
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 mb-8">
+        <div class="flex items-center gap-4 border border-beige rounded-full px-4 py-2.5">
+          <button onclick="changeQty(-1)" class="w-6 text-gray-500 hover:text-charcoal">−</button>
+          <span id="qtyDisplay" class="w-6 text-center font-medium">1</span>
+          <button onclick="changeQty(1)" class="w-6 text-gray-500 hover:text-charcoal">+</button>
+        </div>
+        <button onclick="addToCartUI(product.id, qty, selectedSize, selectedColor)" class="flex-1 bg-charcoal text-white py-3.5 rounded-full font-medium hover:bg-gold hover:text-charcoal transition">
+          <i class="fa-solid fa-bag-shopping mr-2"></i>Add to Cart
+        </button>
+        <button onclick="toggleWishlistUI(product.id, this)" class="w-14 h-14 border border-beige rounded-full flex items-center justify-center hover:border-charcoal transition ${wished ? 'active' : ''}">
+          <i class="fa-heart ${wished ? 'fa-solid text-gold' : 'fa-regular'}"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 border-t border-beige pt-6 text-center text-xs text-gray-500">
+        <div><i class="fa-solid fa-truck-fast text-gold mb-2 block text-lg"></i>Free Shipping</div>
+        <div><i class="fa-solid fa-rotate-left text-gold mb-2 block text-lg"></i>30-Day Returns</div>
+        <div><i class="fa-solid fa-lock text-gold mb-2 block text-lg"></i>Secure Checkout</div>
+      </div>
+    </div>
+  `;
+
+  function selectColor(c, el) {
+    selectedColor = c;
+    document.querySelectorAll("#colorPicker .color-swatch").forEach(s => s.classList.remove("selected"));
+    el.classList.add("selected");
+  }
+  function selectSize(s, el) {
+    selectedSize = s;
+    document.querySelectorAll("#sizePicker .size-box").forEach(s => s.classList.remove("selected"));
+    el.classList.add("selected");
+  }
+  function changeQty(delta) {
+    qty = Math.max(1, qty + delta);
+    document.getElementById("qtyDisplay").textContent = qty;
+  }
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("border-charcoal", "text-charcoal"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.add("border-transparent", "text-gray-400"));
+      btn.classList.add("border-charcoal", "text-charcoal");
+      btn.classList.remove("border-transparent", "text-gray-400");
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+    });
+  });
+
+  renderProducts("relatedGrid", getRelatedProducts(product));
+</script>
+</body>
+</html>

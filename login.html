@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | OUTFITO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#F8F5F0', beige: '#E8DFD3', charcoal: '#171412', gold: '#B8974E' },
+    fontFamily: { poppins: ['Poppins','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-poppins bg-cream text-charcoal antialiased">
+
+<div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+  <div class="relative hidden lg:block">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80&auto=format" class="w-full h-full object-cover" alt="OUTFITO style">
+    <div class="absolute inset-0 bg-charcoal/40"></div>
+    <a href="index.html" class="absolute top-10 left-10 text-white text-2xl font-bold tracking-widest">OUTFITO</a>
+    <div class="absolute bottom-14 left-10 right-10 text-white">
+      <p class="section-label mb-3">MEMBERS ONLY</p>
+      <h2 class="text-3xl font-semibold leading-snug">Sign in for early access<br>to new collections.</h2>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-center p-8">
+    <div class="w-full max-w-md glass rounded-3xl shadow-xl p-10 fade-up">
+      <a href="index.html" class="lg:hidden block text-2xl font-bold tracking-widest text-center mb-8">OUTFITO</a>
+      <h1 class="text-3xl font-semibold mb-2 text-center">Welcome Back</h1>
+      <p class="text-gray-500 text-center mb-8 text-sm">Sign in to continue to your account</p>
+
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label class="text-sm font-medium mb-2 block">Email Address</label>
+          <div class="relative">
+            <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="email" required placeholder="you@example.com" class="w-full border border-beige rounded-full py-3 pl-11 pr-4 text-sm outline-none focus:border-gold transition">
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-2 block">Password</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="password" required placeholder="••••••••" class="w-full border border-beige rounded-full py-3 pl-11 pr-11 text-sm outline-none focus:border-gold transition">
+            <button type="button" class="toggle-password absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2 cursor-pointer text-gray-500">
+            <input type="checkbox" class="accent-charcoal w-4 h-4"> Remember me
+          </label>
+          <a href="#" class="text-gold font-medium hover:underline">Forgot Password?</a>
+        </div>
+        <button type="submit" class="w-full bg-charcoal text-white py-3.5 rounded-full font-medium hover:bg-gold hover:text-charcoal transition">Login</button>
+      </form>
+
+      <div class="flex items-center gap-4 my-7">
+        <div class="flex-1 h-px bg-beige"></div>
+        <span class="text-xs text-gray-400">OR CONTINUE WITH</span>
+        <div class="flex-1 h-px bg-beige"></div>
+      </div>
+
+      <div class="flex gap-4">
+        <button class="flex-1 border border-beige rounded-full py-3 flex items-center justify-center gap-2 text-sm font-medium hover:border-charcoal transition"><i class="fa-brands fa-google"></i> Google</button>
+        <button class="flex-1 border border-beige rounded-full py-3 flex items-center justify-center gap-2 text-sm font-medium hover:border-charcoal transition"><i class="fa-brands fa-apple"></i> Apple</button>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 mt-8">Don't have an account? <a href="register.html" class="text-charcoal font-medium hover:text-gold">Sign Up</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | OUTFITO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { cream: '#F8F5F0', beige: '#E8DFD3', charcoal: '#171412', gold: '#B8974E' },
+    fontFamily: { poppins: ['Poppins','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-poppins bg-cream text-charcoal antialiased">
+
+<nav id="navbar" class="solid fixed top-0 left-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+    <a href="index.html" class="text-2xl font-bold tracking-widest">OUTFITO</a>
+    <ul class="hidden lg:flex items-center gap-10 font-medium text-sm uppercase tracking-wide">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="shop.html" class="nav-link">Shop</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-5 text-lg">
+      <button id="searchBtn" class="hover:text-gold transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a href="wishlist.html" class="relative hover:text-gold transition"><i class="fa-regular fa-heart"></i><span id="wishlistCount" class="cart-badge">0</span></a>
+      <a href="cart.html" class="relative hover:text-gold transition"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount" class="cart-badge">0</span></a>
+      <a href="login.html" class="hover:text-gold transition"><i class="fa-regular fa-user"></i></a>
+      <button id="menuToggle" class="lg:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="searchBar" class="hidden bg-white text-charcoal border-t border-gray-100 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center gap-4">
+      <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+      <input id="searchInput" type="text" placeholder="Search for products..." class="flex-1 outline-none text-sm">
+      <button id="closeSearch"><i class="fa-solid fa-xmark text-gray-400"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-white text-charcoal border-t border-gray-100 px-6 py-6 space-y-4">
+    <a href="index.html" class="block font-medium">Home</a>
+    <a href="shop.html" class="block font-medium">Shop</a>
+    <a href="about.html" class="block font-medium">About</a>
+    <a href="contact.html" class="block font-medium">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="relative h-[70vh] overflow-hidden mt-0">
+  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=80&auto=format" class="absolute inset-0 w-full h-full object-cover" alt="OUTFITO studio">
+  <div class="absolute inset-0 bg-charcoal/55"></div>
+  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-6">
+    <p class="section-label mb-4">OUR STORY</p>
+    <h1 class="text-5xl md:text-6xl font-semibold">Style Rooted in Substance</h1>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+  <div class="reveal-on-scroll reveal">
+    <p class="section-label">HOW WE STARTED</p>
+    <h2 class="text-4xl font-semibold mt-3 mb-6">From a Small Studio to a Global Wardrobe</h2>
+    <p class="text-gray-500 leading-relaxed mb-5">OUTFITO began with a simple frustration: fashion that looked premium rarely felt built to last, and pieces built to last rarely looked considered. We set out to close that gap.</p>
+    <p class="text-gray-500 leading-relaxed mb-5">Every OUTFITO piece starts with the fabric — sourced from mills we've worked with for years — and is shaped by a small design team obsessed with fit, drape, and the details you only notice once you're wearing it.</p>
+    <p class="text-gray-500 leading-relaxed">Today we ship worldwide, but the process hasn't changed: fewer, better pieces, made properly.</p>
+  </div>
+  <div class="grid grid-cols-2 gap-4 reveal-on-scroll reveal">
+    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&q=80&auto=format" class="rounded-2xl h-72 object-cover w-full mt-8">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80&auto=format" class="rounded-2xl h-72 object-cover w-full">
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="bg-charcoal text-white py-20">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+    <div class="reveal-on-scroll reveal">
+      <p class="text-5xl font-semibold text-gold mb-2">12+</p>
+      <p class="text-sm text-white/60 tracking-wide">Years in Business</p>
+    </div>
+    <div class="reveal-on-scroll reveal">
+      <p class="text-5xl font-semibold text-gold mb-2">250K+</p>
+      <p class="text-sm text-white/60 tracking-wide">Happy Customers</p>
+    </div>
+    <div class="reveal-on-scroll reveal">
+      <p class="text-5xl font-semibold text-gold mb-2">40+</p>
+      <p class="text-sm text-white/60 tracking-wide">Countries Shipped</p>
+    </div>
+    <div class="reveal-on-scroll reveal">
+      <p class="text-5xl font-semibold text-gold mb-2">98%</p>
+      <p class="text-sm text-white/60 tracking-wide">Satisfaction Rate</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MISSION ============ -->
+<section class="max-w-5xl mx-auto px-6 py-24 text-center">
+  <p class="section-label">OUR MISSION</p>
+  <h2 class="text-4xl font-semibold mt-3 mb-6">Fewer, Better Things</h2>
+  <p class="text-gray-500 leading-relaxed max-w-2xl mx-auto">We believe a wardrobe should be considered, not accumulated. Our mission is to design pieces you reach for again and again — made from materials that age well, in a process that treats people and resources fairly along the way.</p>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="bg-beige/30 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14 reveal-on-scroll reveal">
+      <p class="section-label">MEET THE TEAM</p>
+      <h2 class="text-4xl font-semibold mt-3">The People Behind OUTFITO</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="text-center reveal-on-scroll reveal">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80&auto=format" class="w-full h-64 object-cover rounded-2xl mb-4">
+        <h4 class="font-semibold">Nadine Farouk</h4>
+        <p class="text-sm text-gray-400">Creative Director</p>
+      </div>
+      <div class="text-center reveal-on-scroll reveal">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80&auto=format" class="w-full h-64 object-cover rounded-2xl mb-4">
+        <h4 class="font-semibold">Karim Aziz</h4>
+        <p class="text-sm text-gray-400">Head of Design</p>
+      </div>
+      <div class="text-center reveal-on-scroll reveal">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80&auto=format" class="w-full h-64 object-cover rounded-2xl mb-4">
+        <h4 class="font-semibold">Laila Hassan</h4>
+        <p class="text-sm text-gray-400">Sourcing Lead</p>
+      </div>
+      <div class="text-center reveal-on-scroll reveal">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80&auto=format" class="w-full h-64 object-cover rounded-2xl mb-4">
+        <h4 class="font-semibold">Youssef Adel</h4>
+        <p class="text-sm text-gray-400">Operations Manager</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="py-24 text-center px-6">
+  <p class="section-label">JOIN US</p>
+  <h2 class="text-4xl font-semibold my-5">Ready to Build Your Wardrobe?</h2>
+  <a href="shop.html" class="btn-fill relative border border-charcoal px-10 py-4 rounded-full font-medium inline-block">Explore the Collection</a>
+</section>
+
+<footer class="bg-charcoal text-gray-300 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-500">
+    <p class="text-white text-lg font-bold tracking-widest">OUTFITO</p>
+    <p>&copy; 2026 OUTFITO. All rights reserved.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="fixed bottom-8 left-8 w-12 h-12 rounded-full bg-charcoal text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 z-40 hover:bg-gold hover:text-charcoal">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
